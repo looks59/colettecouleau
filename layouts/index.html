@@ -5,7 +5,7 @@
   <div class="slides">
   {{- range $i, $b := $h.slideshow.bilder }}
     <figure class="slide{{ if eq $i 0 }} aktiv{{ end }}"{{ if $i }} aria-hidden="true"{{ end }}>
-      <img src="/bilder/home/{{ $b.datei }}" alt="{{ index $b.alt $lang }}" width="800" height="600"{{ if $i }} loading="lazy"{{ end }}>
+      <img src="{{ printf "bilder/home/%s" $b.datei | relURL }}" alt="{{ index $b.alt $lang }}" width="800" height="600"{{ if $i }} loading="lazy"{{ end }}>
       {{- with $b.text }}{{ with index . $lang }}<figcaption>{{ . }}</figcaption>{{ end }}{{ end }}
     </figure>
   {{- end }}
