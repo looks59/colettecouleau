@@ -1,0 +1,39 @@
+{{- /*
+  SEO-Teil im <head>. Wird in baseof.html mit {{ partial "seo.html" . }} eingefügt.
+  Texte stehen in data/seo.yaml. Hier steht nur die Technik.
+*/ -}}
+{{- $lang := .Lang -}}
+{{- $seo := hugo.Data.seo -}}
+{{- /* Beschreibung: 1. Kopf der Seite, 2. Tabelle «seiten», 3. Muster Werkgruppe, 4. Standard */ -}}
+{{- $key := "" -}}
+{{- if .IsHome }}{{ $key = "home" }}{{ else if eq .Kind "section" }}{{ $key = .Section }}{{ else if .File }}{{ $key = .File.ContentBaseName }}{{ end -}}
+{{- $desc := index $seo.standard $lang -}}
+{{- with index $seo.seiten $key }}{{ with index . $lang }}{{ $desc = . }}{{ end }}{{ end -}}
+{{- if and (eq .Section "werk") (eq .Kind "page") }}{{ $desc = replace (index $seo.werkgruppe $lang) "{titel}" .Title }}{{ end -}}
+{{- with .Params.description }}{{ $desc = . }}{{ end -}}
+{{- /* Vorschaubild: Werkgruppe = ihr Doppelquadrat-Bild «<ordner>-th.jpg» aus content/werk/, sonst das Standardbild */ -}}
+{{- $de := . }}{{ range .AllTranslations }}{{ if eq .Lang "de" }}{{ $de = . }}{{ end }}{{ end -}}
+{{- $bild := "" -}}
+{{- if and (eq .Section "werk") (eq .Kind "page") }}{{ with $de.Parent }}{{ with .Resources.GetMatch (printf "%s-th.jpg" $de.File.ContentBaseName) }}{{ $bild = .Permalink }}{{ end }}{{ end }}{{ end -}}
+{{- if not $bild }}{{ $bild = $seo.vorschaubild | absURL }}{{ end -}}
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale | default .Lang }}" href="{{ .Permalink }}">
+{{- end }}
+{{- range .AllTranslations }}{{ if eq .Lang "de" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}{{ end }}
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $bild }}">
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- if .IsHome }}
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@type" "Person" "name" site.Title "jobTitle" (index $seo.person.beruf $lang) "url" .Permalink "image" $bild "address" (dict "@type" "PostalAddress" "addressLocality" $seo.person.ort "addressCountry" $seo.person.land) | jsonify (dict "indent" "  ") | safeJS }}
+</script>
+{{- end }}

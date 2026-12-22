@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{- $lang := .Lang -}}
+{{- $d := hugo.Data.links -}}
+<h1>{{ .Title }}</h1>
+<div class="ld">
+  {{ range $d.kategorien }}
+  <section class="ld-kat">
+    <h2 class="ld-kat-titel">{{ index .titel $lang }}</h2>
+    <div class="ld-liste ld-links">
+      {{- range .eintraege }}
+      {{- $zeilen := index . $lang | default .de }}
+      <p class="ld-link">
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}{{ with .anzeige }} &ndash; {{ . }}{{ end }}</a>
+        {{- range $zeilen }}<br><span class="ld-link-text">{{ . }}</span>{{ end }}
+      </p>
+      {{- end }}
+    </div>
+  </section>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,68 @@
+# Lebensdaten: eine Stelle für Website UND PDF. Neue Einträge einfach in die passende Kategorie einfügen.
+# jahr = Jahr oder Zeitraum | de = deutscher Text | fr = französischer Text (Vorschlag von Claude, Colette prüft)
+# link (optional) = Seite auf der Website, z. B. «werk/en-parallele/»
+# Reihenfolge: wie hier (neue Einträge oben oder unten einfügen, wie es dir passt)
+# Titel der Seite und der PDFs
+titel: {de: "Lebensdaten", fr: "Biographie"}
+# PDF-Download oben auf der Seite: Datei (für jede Sprache eine eigene) und Linktext
+pdf:
+  datei: {de: "downloads/Colette_Couleau_Lebensdaten.pdf", fr: "downloads/Colette_Couleau_Biographie.pdf"}
+  text: {de: "Lebensdaten als PDF", fr: "Biographie en PDF"}
+kopf:
+  de: ["Geboren 1961 in Frankreich", "Wohnt und arbeitet in Basel"]
+  fr: ["Née en 1961 en France", "Vit et travaille à Bâle"]
+kategorien:
+  - id: werdegang
+    titel: {de: "Ausbildung, Preise, Tätigkeit", fr: "Formation, prix, activités"}
+    eintraege:
+      - {jahr: "1982-1987", de: "Ecole des Beaux-Arts de Toulouse", fr: "Ecole des Beaux-Arts de Toulouse"}
+      - {jahr: "1987", de: "Diplôme National Supérieur d’expression plastique", fr: "Diplôme National Supérieur d’expression plastique"}
+      - {jahr: "1987", de: "Erster Akademiepreis für Malerei der Stadt Toulouse", fr: "Premier prix de peinture de l’Académie de la ville de Toulouse"}
+      - {jahr: "1988-1989", de: "Stipendium du ministère des affaires étrangères: Studienaufenthalt in Rom", fr: "Bourse du ministère des affaires étrangères : séjour d’études à Rome"}
+      - {jahr: "1987-1990", de: "Lehrtätigkeit", fr: "Activité d’enseignement"}
+      - {jahr: "1994-1997", de: "Druckgrafik, Papierschöpfen, Gewerbeschule Basel", fr: "Gravure, fabrication du papier, Gewerbeschule Basel"}
+      - {jahr: "1998", de: "Eintrag im Künstlerverzeichnis der Schweiz: VISARTE", fr: "Inscription au répertoire des artistes suisses : VISARTE"}
+      - {jahr: "2003", de: "„Tradition und Moderne“: 2. Preis verliehen im Namen der Galerie Bruno Bischofberger, Zürich", fr: "« Tradition und Moderne » : 2e prix décerné au nom de la Galerie Bruno Bischofberger, Zurich"}
+      - {jahr: "2006-2025", de: "Mitarbeit im Atelier Editions FANAL, Basel", fr: "Collaboration à l’atelier Editions FANAL, Bâle"}
+      - {jahr: "2013", de: "Zonta Regio-Kunstpreis 2013", fr: "Zonta Regio-Kunstpreis 2013"}
+  - id: ankaeufe
+    titel: {de: "Ankäufe", fr: "Acquisitions"}
+    eintraege:
+      - {jahr: "1989-2026", de: "verschiedenste private Ankäufe", fr: "acquisitions privées diverses"}
+      - {jahr: "1998", de: "STG – COOPERS & Lybrand AG, Basel", fr: "STG – COOPERS & Lybrand AG, Bâle"}
+      - {jahr: "2005", de: "Kulturelles.bl Kanton Basel-Landschaft", fr: "Kulturelles.bl, canton de Bâle-Campagne"}
+  - id: gruppe
+    titel: {de: "Gruppenausstellungen", fr: "Expositions collectives"}
+    eintraege:
+      - {jahr: "1997", de: "Ausstellungsräume auf der Lyss, Basel", fr: "Ausstellungsräume auf der Lyss, Bâle"}
+      - {jahr: "1998", de: "STG – COOPERS & Lybrand AG, Basel", fr: "STG – COOPERS & Lybrand AG, Bâle"}
+      - {jahr: "1998", de: "„Parallelen/Kontraste“, Bottmingen", fr: "« Parallelen/Kontraste », Bottmingen"}
+      - {jahr: "1999", de: "„Experimentelle Grafik“, Museum Birsfelden", fr: "« Experimentelle Grafik », Museum Birsfelden"}
+      - {jahr: "1999", de: "Nationale Ausstellung GSBK im Château de Grandson", fr: "Exposition nationale GSBK au Château de Grandson"}
+      - {jahr: "1999", de: "„Transit II: Eine Vitrine für die Kunst“, Bahnhof SBB, Basel", fr: "« Transit II : Eine Vitrine für die Kunst », gare CFF, Bâle"}
+      - {jahr: "2000", de: "„Kunst im Gundeldinger-Quartier“, Basel", fr: "« Kunst im Gundeldinger-Quartier », Bâle"}
+      - {jahr: "2002", de: "Kaskadenkondensator Projekt: „superMarket“, The young art fair, Basel", fr: "Kaskadenkondensator, projet « superMarket », The young art fair, Bâle"}
+      - {jahr: "2003", de: "„Tradition und Moderne: Ein Dialog zwischen Musik und Kunst“, Sonne, Küsnacht", fr: "« Tradition und Moderne : Ein Dialog zwischen Musik und Kunst », Sonne, Küsnacht"}
+      - {jahr: "2004-2009", de: "Regionale 5,7 (Städtische Galerie Stapflehus, Weil am Rhein), Regionale 6,9 (Kunsthalle Basel), Regionale 8 (Kunst Raum, Riehen)", fr: "Regionale 5,7 (Städtische Galerie Stapflehus, Weil am Rhein), Regionale 6,9 (Kunsthalle Bâle), Regionale 8 (Kunst Raum, Riehen)"}
+      - {jahr: "2010", de: "„Zeichnung“, Chelsea Galerie, Laufen", fr: "« Zeichnung », Chelsea Galerie, Laufen"}
+      - {jahr: "2012", de: "„Entre les lignes“, FABRIKcultur, Hégenheim (F)", fr: "« Entre les lignes », FABRIKcultur, Hégenheim (F)"}
+      - {jahr: "2024", de: "„PARCOURIR“, Städtische Galerie Stapflehus, Weil am Rhein (D)", fr: "« PARCOURIR », Städtische Galerie Stapflehus, Weil am Rhein (D)"}
+      - {jahr: "2024", de: "„WEG IST WEG“, space25, Basel (CH)", fr: "« WEG IST WEG », space25, Bâle (CH)"}
+      - {jahr: "2026", de: "„La Vie des cimetières“, Presbytère, Loubressac (F)", fr: "« La Vie des cimetières », Presbytère, Loubressac (F)"}
+  - id: projekte
+    titel: {de: "Projekte mit anderen Künstlern", fr: "Projets avec d’autres artistes"}
+    eintraege:
+      - {jahr: "2002", de: "„Transition“, Forum, Flüh", fr: "« Transition », Forum, Flüh"}
+      - {jahr: "2003", de: "Espace d’art Boncourt, Ajoie", fr: "Espace d’art Boncourt, Ajoie"}
+      - {jahr: "2003", de: "Art Galerie, Rorschach", fr: "Art Galerie, Rorschach"}
+      - {jahr: "2005", de: "„Cartographies du territoire“, Chelsea Galerie, Laufen", fr: "« Cartographies du territoire », Chelsea Galerie, Laufen"}
+      - {jahr: "2009", de: "„Gewürzmühle“ (Zusammenarbeit mit SRK Basel), Gewürzmühle, Basel, gesponsert von Kultur Baselstadt", fr: "« Gewürzmühle » (en collaboration avec la Croix-Rouge suisse, section de Bâle), Gewürzmühle, Bâle, avec le soutien de Kultur Baselstadt"}
+      - {jahr: "2014", de: "„Colette Couleau & Freunde“, Chelsea Galerie, Laufen", fr: "« Colette Couleau & Freunde », Chelsea Galerie, Laufen"}
+      - {jahr: "2020", de: "„QUARTETT“, FABRIKcultur, Hégenheim (F)", fr: "« QUARTETT », FABRIKcultur, Hégenheim (F)", link: "werk/en-parallele/"}
+  - id: einzel
+    titel: {de: "Einzelausstellungen", fr: "Expositions personnelles"}
+    eintraege:
+      - {jahr: "2007", de: "„Diskretes Chaos“, Galerie Karin Sutter, Basel", fr: "« Diskretes Chaos », Galerie Karin Sutter, Bâle"}
+      - {jahr: "2008", de: "„drum herum“, Galerie Numaga, Colombier", fr: "« drum herum », Galerie Numaga, Colombier"}
+      - {jahr: "2011", de: "„Lichtung“, Galerie Karin Sutter, Basel", fr: "« Lichtung », Galerie Karin Sutter, Bâle"}
+      - {jahr: "2013", de: "„SERIEN“, Haus Salmegg, Rheinfelden (DE)", fr: "« SERIEN », Haus Salmegg, Rheinfelden (DE)"}

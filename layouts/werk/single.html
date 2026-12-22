@@ -1,0 +1,161 @@
+{{ define "head" }}
+  {{ if or .Params.galerie .Params.bereiche .Params.ausstellungen (eq .Lang "fr") }}
+  <link rel="stylesheet" href="{{ "lib/unite-gallery.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "lib/glightbox/glightbox.min.css" | relURL }}">
+  {{ end }}
+{{ end }}
+
+{{ define "main" }}
+{{- $page := . -}}
+{{- /* Bilddaten der Galerie stehen nur in der deutschen Seite; die französische liest sie von dort */ -}}
+{{- $de := . }}{{ range .AllTranslations }}{{ if eq .Lang "de" }}{{ $de = . }}{{ end }}{{ end -}}
+<h1>{{ .Title }}</h1>
+
+{{ with .Content }}<div class="werk-intro">{{ . }}</div>{{ end }}
+
+{{- /* PDF-Links oberhalb der Galerie (Front matter «pdfs:»), z. B. «>>>TEXT (PDF)» */ -}}
+{{ with .Params.pdfs }}
+<div class="werk-pdfs">
+  {{- range . }}{{ $pdf := . }}{{ with $page.Resources.GetMatch .datei }}
+  <h6>&gt;&gt;&gt;<a href="{{ .RelPermalink }}" target="_blank" rel="noopener">{{ $pdf.text }}</a></h6>
+  {{- end }}{{ end }}
+</div>
+{{ end }}
+
+{{ with $de.Params.galerie }}
+{{- /* Feste Zeilen: Ein Bild mit «neuezeile: <Zeilenhöhe>» beginnt eine neue Zeile (eigene Galerie mit dieser Zielhöhe). Alle Zeilen teilen sich eine Lightbox. Ohne «neuezeile» füllt Unite Gallery die Zeilen selbst. */ -}}
+{{ $zeilen := slice }}{{ $akt := slice }}{{ $hoehe := ($de.Params.zeilenhoehe | default 150) }}{{ $breite := 0 }}
+{{ range . }}
+  {{ if and .neuezeile $akt }}{{ $zeilen = $zeilen | append (dict "items" $akt "h" $hoehe "b" $breite) }}{{ $akt = slice }}{{ end }}
+  {{ if .neuezeile }}{{ $hoehe = .neuezeile }}{{ $breite = (.zeilenbreite | default 0) }}{{ end }}
+  {{ $akt = $akt | append . }}
+{{ end }}
+{{ $zeilen = $zeilen | append (dict "items" $akt "h" $hoehe "b" $breite) }}
+{{ range $i, $z := $zeilen }}
+<div class="galerie-zeile" style="margin-bottom:30px">{{ partial "galerie.html" (dict "page" $page "items" $z.items "id" (printf "gallery%s" (cond (eq $i 0) "" (printf "-z%d" $i))) "gruppe" "haupt" "zeilenhoehe" $z.h "breite" $z.b) }}</div>
+{{ end }}
+{{ end }}
+
+{{- /* Bereiche: mehrere getrennte Abschnitte mit eigener Überschrift, eigenen PDF-Links, eigener Galerie und optionalem Text (z. B. «Ältere Arbeiten»).
+      Die Bilder stehen in der deutschen Seite; Titel, Text und PDF-Links stehen in jeder Sprache in der gleichen Reihenfolge (Nr. 1, 2, 3 …). */ -}}
+{{ with $de.Params.bereiche }}
+{{ range $i, $b := . }}
+{{- $l := $b }}{{ with $page.Params.bereiche }}{{ with index . $i }}{{ $l = . }}{{ end }}{{ end }}
+<section class="bereich{{ if $l.text }} mit-text{{ end }}"{{ with $b.abstand }} style="margin-top:{{ . }}px"{{ end }}>
+  {{ with $l.titel }}<p class="bereich-titel">{{ . }}</p>{{ end }}
+  {{ with $l.pdfs }}<div class="werk-pdfs">
+    {{- range . }}{{ $pdf := . }}{{ with $page.Resources.GetMatch .datei }}
+    <h6>&gt;&gt;&gt;<a href="{{ .RelPermalink }}" target="_blank" rel="noopener">{{ $pdf.text }}</a></h6>
+    {{- end }}{{ end }}
+  </div>{{ end }}
+  <div class="bereich-inhalt">
+    {{ with $b.galerie }}<div class="bereich-galerie"{{ with $b.galerie_breite }} style="flex:0 0 {{ add . 90 }}px;width:{{ add . 90 }}px"{{ end }}>
+      {{ partial "galerie.html" (dict "page" $page "items" . "id" (printf "gallery-b%d" (add $i 1)) "zeilenhoehe" ($b.zeilenhoehe | default 150) "breite" $b.galerie_breite "abstand" ($b.abstand_bilder | default 30)) }}
+    </div>{{ end }}
+    {{ with $l.text }}<div class="bereich-text">{{ . | markdownify }}</div>{{ end }}
+  </div>
+</section>
+{{ end }}
+{{ end }}
+
+{{ with .Params.ausstellungen }}
+<div class="ausstellungen-text{{ if not $de.Params.galerie }} ohne-galerie{{ end }}">
+  {{- range . }}{{ $ausst := . }}
+  {{- if or .titel .einleitung }}
+  <p{{ if .einleitung | not }} class="abstand"{{ end }}>{{ with .einleitung }}{{ . }}<br>{{ end }}{{ with .titel }}<span class="utitel">{{ . }}</span>{{ end }}{{ with .beschreibung }}<br>{{ . }}{{ end }}</p>
+  {{- end }}
+  {{- with .ort }}<p><strong>{{ . }}</strong></p>{{ end }}
+  {{- $gruppe := .gruppe }}{{ $format := .format }}
+
+  {{- if .einladung }}
+  {{- /* Variante: Einladungsbild links, rechts PDF-Links und Foto-Vorschau (Klick öffnet alle Fotos) */}}
+  {{- $unten := true }}{{ if isset . "fotos_unten" }}{{ $unten = .fotos_unten }}{{ end }}
+  {{- $breite := .einladung.breite | default 211 }}
+  {{- $spalte := .einladung.spalte | default (add $breite 30) }}
+  <div class="ausst-zeile">
+    <div class="ausst-links" style="width:{{ $spalte }}px;flex:0 0 {{ $spalte }}px">
+      {{- with $page.Resources.GetMatch .einladung.bild }}
+        {{- $img := printf "<img src=\"%s\" alt=\"\" style=\"width:%dpx;height:auto\">" .RelPermalink $breite | safeHTML }}
+        {{- with $page.Resources.GetMatch $ausst.einladung.pdf }}<a href="{{ .RelPermalink }}" target="_blank" rel="noopener">{{ $img }}</a>{{ else }}{{ $img }}{{ end }}
+      {{- end }}
+    </div>
+    <div class="ausst-rechts">
+      {{- if .pdfliste }}
+      {{- /* PDF-Links als Liste (mit Aufzählungspunkten); «abstand: true» beginnt eine neue Gruppe */ -}}
+      <ul class="pdf-liste">
+      {{- range .pdfs }}{{ $pdf := . }}{{ with $page.Resources.GetMatch .datei }}
+        <li{{ if $pdf.abstand }} class="neue-gruppe"{{ end }}><h6><a href="{{ .RelPermalink }}" target="_blank" rel="noopener">{{ $pdf.text }}</a></h6></li>
+      {{- end }}{{ end }}
+      </ul>
+      {{- else }}
+      {{- range .pdfs }}{{ $pdf := . }}{{ with $page.Resources.GetMatch .datei }}
+      <h6>&gt;&gt;&gt;<a href="{{ .RelPermalink }}" target="_blank" rel="noopener">{{ $pdf.text }}</a></h6>
+      {{- end }}{{ end }}
+      {{- end }}
+      <div class="ausst-fotos{{ if not $unten }} direkt{{ end }}">
+      {{- with .fotos }}
+      <p class="fotos-text">{{ .text }}</p>
+      {{- end }}
+      <div class="bildreihe">
+        {{- range $i, $b := .bilder }}{{ with $page.Resources.GetMatch $b.bild }}
+        {{- $text := partial "bildtext.html" (dict "it" $b) }}
+        {{- if and (eq $i 0) $ausst.fotos }}
+        <a href="{{ .RelPermalink }}" class="glightbox" data-gallery="{{ $gruppe }}"{{ with $text }} data-glightbox="description: {{ . }}"{{ end }}>{{ with $page.Resources.GetMatch $ausst.fotos.thumb }}<img class="vorschau" src="{{ .RelPermalink }}" alt="{{ $ausst.fotos.text }}" width="{{ .Width }}" height="{{ .Height }}">{{ end }}</a>
+        {{- else }}
+        <a href="{{ .RelPermalink }}" class="glightbox" data-gallery="{{ $gruppe }}"{{ with $text }} data-glightbox="description: {{ . }}"{{ end }} hidden></a>
+        {{- end }}
+        {{- end }}{{ end }}
+      </div>
+      </div>
+    </div>
+  </div>
+  {{- else if .panorama }}
+  {{- /* Variante: ein Panorama-Bild auf der Seite («panorama: "datei.jpg"»); Klick öffnet die Fotos der Ausstellung (das Panorama selbst gehört nicht in die Lightbox). Danach die PDF-Links. */}}
+  {{- with .fotos }}<p class="fotos-text">{{ .text }}</p>{{ end }}
+  <div class="bildreihe panorama">
+    {{- range $i, $b := .bilder }}{{ with $page.Resources.GetMatch $b.bild }}
+    {{- $text := partial "bildtext.html" (dict "it" $b) }}
+    {{- if eq $i 0 }}
+    <a href="{{ .RelPermalink }}" class="glightbox" data-gallery="{{ $gruppe }}"{{ with $text }} data-glightbox="description: {{ . }}"{{ end }}>{{ with $page.Resources.GetMatch $ausst.panorama }}<img class="panorama-bild" src="{{ .RelPermalink }}" alt="{{ with $ausst.fotos }}{{ .text }}{{ end }}" width="{{ .Width }}" height="{{ .Height }}">{{ end }}</a>
+    {{- else }}
+    <a href="{{ .RelPermalink }}" class="glightbox" data-gallery="{{ $gruppe }}"{{ with $text }} data-glightbox="description: {{ . }}"{{ end }} hidden></a>
+    {{- end }}
+    {{- end }}{{ end }}
+  </div>
+  {{- range .pdfs }}{{ $pdf := . }}{{ with $page.Resources.GetMatch .datei }}
+  <h6>&gt;&gt;&gt;<a href="{{ .RelPermalink }}" target="_blank" rel="noopener">{{ $pdf.text }}</a></h6>
+  {{- end }}{{ end }}
+  {{- else }}
+  <div class="bildreihe">
+    {{- range .bilder }}{{ $it := . }}{{ with $page.Resources.GetMatch .bild }}
+    {{- $text := partial "bildtext.html" (dict "it" $it) }}
+    <a href="{{ .RelPermalink }}" class="glightbox" data-gallery="{{ $gruppe }}" data-glightbox="description: {{ $text }}"><img class="{{ $format }}" src="{{ .RelPermalink }}" alt="{{ $text }}"></a>
+    {{- end }}{{ end }}
+  </div>
+  {{- with .pdf }}{{ with $page.Resources.GetMatch . }}
+  <h6><a href="{{ .RelPermalink }}" target="_blank" rel="noopener">{{ $ausst.pdftext | default "PDF" }}</a></h6>
+  {{- end }}{{ end }}
+  {{- end }}
+  {{- end }}
+</div>
+{{ end }}
+{{ partial "gruppen-nav.html" . }}
+{{ end }}
+
+{{ define "scripts" }}
+  {{ if or .Params.galerie .Params.bereiche .Params.ausstellungen (eq .Lang "fr") }}
+  <script src="{{ "lib/jquery.min.js" | relURL }}"></script>
+  <script src="{{ "lib/unitegallery.min.js" | relURL }}"></script>
+  <script src="{{ "lib/ug-theme-tiles.js" | relURL }}"></script>
+  <script src="{{ "lib/glightbox/glightbox.min.js" | relURL }}"></script>
+  {{ $g := resources.Get "js/gallery.js" | fingerprint }}
+  <script src="{{ $g.RelPermalink }}"></script>
+  <script>window.LBV = /[?&]v=2/.test(location.search) ? 2 : 1;</script>
+  {{ $zm := resources.Get "js/lbzoom.js" | fingerprint }}
+  <script src="{{ $zm.RelPermalink }}"></script>
+  {{ $lb := resources.Get "js/lightbox.js" | fingerprint }}
+  <script src="{{ $lb.RelPermalink }}"></script>
+  {{ $lb2 := resources.Get "js/lightbox2.js" | fingerprint }}
+  <script src="{{ $lb2.RelPermalink }}"></script>
+  {{ end }}
+{{ end }}

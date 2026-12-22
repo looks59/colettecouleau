@@ -1,0 +1,17 @@
+/* ---------- Menü: Name der Werkgruppe klein unter «Werk» ---------- */
+.nav-werk{position:relative;display:inline-block}
+.nav-werk a{font-weight:500;color:#444}
+.nav-gruppe{position:absolute;top:100%;right:0;white-space:nowrap;font-size:12px;line-height:1.4;color:#777}
+@media (max-width:800px){
+  .nav-werk{display:block}
+  .nav-gruppe{position:static;display:block;text-align:right;padding:0 0 6px}
+}
+
+/* ---------- Unten auf der Werkgruppe: vorherige / nächste ---------- */
+.gruppen-nav{display:flex;justify-content:space-between;gap:20px;margin-top:60px;font-size:14px}
+.gruppen-nav a{color:#777;text-decoration:none}
+.gruppen-nav a:hover{color:#333}
+.gruppen-nav .weiter{margin-left:auto}
+
+/* Einzelne Werkgruppe: Kopf so breit wie die Galerie (960 px), damit Titel und Menü bündig mit den Bildern sind */
+.werkseite{--header-width:960px}

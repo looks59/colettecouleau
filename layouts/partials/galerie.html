@@ -1,0 +1,25 @@
+{{- /* Eine Galerie (Unite Gallery) aus einer Bilderliste.
+      Optional pro Bild: anzeige: [Höhe, Breite] in cm = Mass des ganzen Fotos (nur für kleine Bilder; hat Vorrang vor masse/Text, z. B. wenn ein Foto mehrere Blätter zeigt)
+      Aufruf: partial "galerie.html" (dict "page" $page "items" $liste "id" "gallery" "zeilenhoehe" 150 "breite" 0 "abstand" 30)
+      zeilenhoehe: Ziel-Zeilenhöhe in px | breite: feste Breite der Galerie in px (0 = volle Breite) | abstand: Abstand zwischen den Bildern in px */ -}}
+{{- $page := .page -}}
+<div class="werk-galerie"{{ with .id }} id="{{ . }}"{{ end }} style="display:none;" data-rahmen="2470x1524" data-zeilenhoehe="{{ .zeilenhoehe | default 150 }}" data-breite="{{ .breite | default 0 }}" data-abstand="{{ if isset . "abstand" }}{{ .abstand }}{{ else }}30{{ end }}"{{ with .gruppe }} data-gruppe="{{ . }}"{{ end }}>
+  {{- range .items }}{{ $it := . }}{{ with $page.Resources.GetMatch .bild }}
+  {{- $text := partial "bildtext.html" (dict "it" $it) -}}
+  {{- /* Anzeigegrösse im Massstab: Bilder mit langer Seite <= 600 px wurden auf 600 px vergrössert, dort gilt das Mass aus dem Bildtext (Höhe x Breite in cm, 1 cm = 10 px). Sonst gilt die Dateigrösse. */ -}}
+  {{ $pw := .Width }}{{ $ph := .Height }}
+  {{ if le (math.Max .Width .Height) 600 }}
+    {{ if $it.anzeige }}
+      {{ $ph = int (math.Round (mul (float (index $it.anzeige 0)) 10)) }}
+      {{ $pw = int (math.Round (mul (float (index $it.anzeige 1)) 10)) }}
+    {{ else if and (reflect.IsSlice $it.masse) (eq (len $it.masse) 2) }}
+      {{ $ph = int (math.Round (mul (float (index $it.masse 0)) 10)) }}
+      {{ $pw = int (math.Round (mul (float (index $it.masse 1)) 10)) }}
+    {{ else }}{{ with findRESubmatch `([0-9.]+)[\s\x{00a0}]*x[\s\x{00a0}]*([0-9.]+)[\s\x{00a0}]*cm` $text }}
+      {{ $ph = int (math.Round (mul (float (index (index . 0) 1)) 10)) }}
+      {{ $pw = int (math.Round (mul (float (index (index . 0) 2)) 10)) }}
+    {{ end }}{{ end }}
+  {{ end }}
+  <img alt="{{ $text }}" src="{{ .RelPermalink }}" data-image="{{ .RelPermalink }}" data-description="{{ $text }}" data-w="{{ .Width }}" data-h="{{ .Height }}" data-pw="{{ $pw }}" data-ph="{{ $ph }}">
+  {{- end }}{{ end }}
+</div>

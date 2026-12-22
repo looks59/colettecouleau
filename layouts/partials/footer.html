@@ -1,0 +1,5 @@
+<footer class="site-footer">
+  {{ i18n "footer_copyright" }}
+  {{- with site.GetPage "/impressum" }} · <a href="{{ .RelPermalink }}">{{ i18n "footer_impressum" }}</a>{{ end }}
+  {{- with site.GetPage "/datenschutz" }} · <a href="{{ .RelPermalink }}">{{ i18n "footer_datenschutz" }}</a>{{ end }}
+</footer>

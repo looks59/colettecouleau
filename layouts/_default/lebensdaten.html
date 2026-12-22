@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- $lang := .Lang -}}
+{{- $d := hugo.Data.lebensdaten -}}
+<div class="ld-titelzeile">
+  <h1>{{ .Title }}</h1>
+  {{- /* PDF-Download neben dem Titel (Datei wird mit tools/lebensdaten_pdf.py erzeugt und liegt in static/downloads) */ -}}
+  {{ with $d.pdf }}<h6 class="ld-pdf">&gt;&gt;&gt;<a href="{{ index .datei $lang | relURL }}" target="_blank" rel="noopener">{{ index .text $lang }}</a></h6>{{ end }}
+</div>
+<div class="ld">
+  <p class="ld-kopf">{{ range index $d.kopf $lang }}{{ . }}<br>{{ end }}</p>
+  {{ range $d.kategorien }}
+  <section class="ld-kat">
+    <h2 class="ld-kat-titel">{{ index .titel $lang }}</h2>
+    <dl class="ld-liste">
+      {{- $vorher := "" }}
+      {{- range .eintraege }}
+      {{- $txt := index . $lang | default .de }}
+      {{- /* Gleiches Jahr wie der Eintrag davor: Jahr nicht wiederholen (nur bei stil: c sichtbar, sonst wie gehabt) */ -}}
+      <dt{{ if eq .jahr $vorher }} class="gleich"{{ end }}>{{ .jahr }}</dt>{{ $vorher = .jahr }}
+      <dd>{{ if .link }}<a href="{{ .link | relLangURL }}">{{ $txt }}</a>{{ else }}{{ $txt }}{{ end }}</dd>
+      {{- end }}
+    </dl>
+  </section>
+  {{ end }}
+</div>
+{{ end }}

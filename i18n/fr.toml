@@ -1,0 +1,101 @@
+# Vokabular Französisch: ein Begriff pro Eintrag, links der Schlüssel, rechts der Text
+# Französisch: Vorschläge von Claude, Colette kontrolliert (Stand 25.10.2026)
+
+# ---- Menü und Fusszeile ----
+[menu_home]
+other = "Accueil"
+[menu_werk]
+other = "Œuvre"
+[menu_lebensdaten]
+other = "Biographie"
+[menu_links]
+other = "Liens"
+[menu_kontakt]
+other = "Contact"
+
+[footer_copyright]
+other = "copyright by Colette Couleau"
+
+[menu_toggle]
+other = "MENU"
+
+# ---- Bildtexte: Schlüssel ist der deutsche Begriff genau so, wie er im Bildtext steht ----
+# (Gross-/Kleinschreibung beim Schlüssel spielt keine Rolle)
+["Ausstellung"]
+other = "exposition"
+["Skizze"]
+other = "esquisse"
+["Aufbau"]
+other = "montage"
+["Konzert"]
+other = "concert"
+["Objekt"]
+other = "objet"
+["Installation"]
+other = "installation"
+["Zeichnung"]
+other = "dessin"
+["Frottage"]
+other = "frottage"
+["Fotografie"]
+other = "photographie"
+["Fotografie auf Alu"]
+other = "photographie sur aluminium"
+["Graphit auf Papier"]
+other = "graphite sur papier"
+["Graphit auf Karton"]
+other = "graphite sur carton"
+["Graphit auf Aquarellpapier"]
+other = "graphite sur papier aquarelle"
+["Graphit auf China-Papier"]
+other = "graphite sur papier de Chine"
+["Pastell auf Papier"]
+other = "pastel sur papier"
+["Acryl auf Papier"]
+other = "acrylique sur papier"
+["Kohlezeichnung auf Papier"]
+other = "dessin au fusain sur papier"
+["Linolschnitt auf Papier"]
+other = "linogravure sur papier"
+["China Tusche"]
+other = "encre de Chine"
+["China Tusche auf Papier"]
+other = "encre de Chine sur papier"
+["Gouache"]
+other = "gouache"
+["Gouache auf Papier"]
+other = "gouache sur papier"
+["Aquarell auf Papier"]
+other = "aquarelle sur papier"
+
+["Serie 7 Stücke"]
+other = "série de 7 pièces"
+
+["je"]
+other = "chacun"
+
+["Fotografie 4 Ex."]
+other = "photographie, 4 ex."
+
+["Gouache auf Aquarellpapier"]
+other = "gouache sur papier aquarelle"
+
+["Zeichnung auf China-Papier"]
+other = "dessin sur papier de Chine"
+
+# ---- Startseite: Slideshow ----
+[slideshow_label]
+other = "Galerie d'images de l'atelier"
+[slideshow_zurueck]
+other = "Image précédente"
+[slideshow_weiter]
+other = "Image suivante"
+[slideshow_bild]
+other = "Image"
+
+[footer_impressum]
+other = "Mentions légales"
+[footer_datenschutz]
+other = "Protection des données"
+[land]
+other = "Suisse"

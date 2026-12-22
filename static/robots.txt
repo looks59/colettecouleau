@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Beim Veröffentlichen die folgende Zeile mit der echten Adresse eintragen (ohne #):
+# Sitemap: https://www.colettecouleau.ch/sitemap.xml

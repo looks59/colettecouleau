@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{- $lang := .Lang -}}
+{{- $k := hugo.Data.kontakt -}}
+<h1>{{ .Title }}</h1>
+<div class="ld">
+  <div class="ld-liste ld-kontakt">
+    <p>{{ $k.name }}<br>{{ $k.strasse }}<br>{{ $k.ort }}<br>{{ index $k.beschriftung.tel $lang }} <a href="tel:{{ $k.tel_link }}">{{ $k.tel }}</a></p>
+    <p>{{ partial "mail.html" (dict "k" $k "lang" $lang) }}</p>
+  </div>
+</div>
+{{ end }}

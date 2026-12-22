@@ -1,0 +1,41 @@
+# SEO: Texte für Google und für die Vorschau beim Teilen (WhatsApp, Mail, Facebook).
+# Alles hier ist ein VORSCHLAG von Claude. Colette prüft vor allem die französischen Texte.
+# beschreibung = ein bis zwei Sätze (ideal 80 bis 160 Zeichen). Sie erscheint in Google unter dem Seitentitel.
+# Reihenfolge der Suche: 1. «description:» im Kopf der Seite (.md), 2. Eintrag unter «seiten», 3. Muster für Werkgruppen, 4. Standard.
+standard:
+  de: "Colette Couleau, Künstlerin in Basel: Zeichnung, Malerei, Papierarbeiten, Graphit, Pastell, China-Tusche und Installation. Werkgruppen, Lebensdaten und Kontakt."
+  fr: "Colette Couleau, artiste à Bâle : dessin, peinture, travaux sur papier, graphite, pastel, encre de Chine et installation. Séries d’œuvres, biographie et contact."
+# Beschreibung für Seiten ohne eigene (Schlüssel = Dateiname ohne .md, Startseite = home, Werk-Übersicht = werk)
+seiten:
+  home:
+    de: "Colette Couleau, Künstlerin in Basel: aktuelle Projekte und Ausstellungen, Zeichnung, Malerei, Graphit, Pastell, China-Tusche und Installation."
+    fr: "Colette Couleau, artiste à Bâle : projets et expositions en cours, dessin, peinture, graphite, pastel, encre de Chine et installation."
+  werk:
+    de: "Werke von Colette Couleau: Übersicht der Werkgruppen seit 1987, von Zeichnung bis Malerei."
+    fr: "Œuvres de Colette Couleau : aperçu des séries d’œuvres depuis 1987, du dessin à la peinture."
+  lebensdaten:
+    de: "Lebensdaten von Colette Couleau: Ausbildung, Preise, Ankäufe sowie Gruppen- und Einzelausstellungen."
+    fr: "Biographie de Colette Couleau : formation, prix, acquisitions, expositions collectives et personnelles."
+  links:
+    de: "Links von Colette Couleau: Galerien, Berufsverband visarte, Atelier Editions Fanal und befreundete Künstler."
+    fr: "Liens de Colette Couleau : galeries, association visarte, atelier Editions Fanal et artistes amis."
+  kontakt:
+    de: "Kontakt zu Colette Couleau, Künstlerin in Basel: Adresse, Telefon und E-Mail."
+    fr: "Contact de Colette Couleau, artiste à Bâle : adresse, téléphone et e-mail."
+  impressum:
+    de: "Impressum der Website von Colette Couleau."
+    fr: "Mentions légales du site de Colette Couleau."
+  datenschutz:
+    de: "Datenschutzerklärung der Website von Colette Couleau."
+    fr: "Politique de confidentialité du site de Colette Couleau."
+# Muster für jede Werkgruppe ohne eigene Beschreibung. {titel} wird durch den Titel der Seite ersetzt.
+werkgruppe:
+  de: "{titel}: Werkgruppe von Colette Couleau, Künstlerin in Basel."
+  fr: "{titel} : série d’œuvres de Colette Couleau, artiste à Bâle."
+# Bild für die Vorschau beim Teilen, falls die Seite kein eigenes hat (Pfad unter static/)
+vorschaubild: "bilder/home/slide-1.jpg"
+# Angaben für Google (Startseite): Wer ist das?
+person:
+  beruf: {de: "Künstlerin", fr: "Artiste"}
+  ort: "Basel"
+  land: "CH"

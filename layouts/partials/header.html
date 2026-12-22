@@ -1,0 +1,29 @@
+<header class="site-header">
+  <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+
+  {{/* Sprachumschaltung: führt zur gleichen Seite in der anderen Sprache */}}
+  <div class="lang-switch">
+    {{ $page := . }}
+    {{ range $i, $s := hugo.Sites }}
+      {{ $lang := $s.Language }}
+      {{ if $i }} / {{ end }}
+      {{ $url := $s.Home.RelPermalink }}
+      {{ range $page.AllTranslations }}
+        {{ if eq .Language.Lang $lang.Lang }}{{ $url = .RelPermalink }}{{ end }}
+      {{ end }}
+      {{ if eq $lang.Lang site.Language.Lang }}<strong>{{ upper $lang.Lang }}</strong>{{ else }}<a href="{{ $url }}" hreflang="{{ $lang.Lang }}">{{ upper $lang.Lang }}</a>{{ end }}
+    {{ end }}
+  </div>
+
+  <button class="menu-toggle" aria-expanded="false" aria-controls="menu"><span class="menu-text">{{ i18n "menu_toggle" }}</span><span class="menu-icon" aria-hidden="true"></span></button>
+  <nav id="menu" class="site-nav">
+    {{ range site.Menus.main }}
+      {{ if and (eq .Identifier "werk") (eq $.Section "werk") (eq $.Kind "page") }}
+      {{/* Einzelne Werkgruppe: Name der Gruppe klein und rechtsbündig unter «Werk» */}}
+      <span class="nav-werk"><a href="{{ .URL }}" aria-current="page">{{ i18n "menu_werk" }}</a><span class="nav-gruppe">{{ $.Params.kurztitel | default $.Title }}</span></span>
+      {{ else }}
+      <a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ i18n (printf "menu_%s" .Identifier) }}</a>
+      {{ end }}
+    {{ end }}
+  </nav>
+</header>

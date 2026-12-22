@@ -1,0 +1,23 @@
+{{- /* Links unten auf der Werkgruppe: links die vorherige, rechts die nächste Gruppe (Reihenfolge wie in content/werk/_index.md).
+      Es erscheint nur ein Link, wenn die Nachbargruppe schon eine eigene Seite hat. */ -}}
+{{- $liste := site.GetPage "/werk" -}}
+{{- $aktuell := .File.ContentBaseName -}}
+{{- $g := $liste.Params.gruppen -}}
+{{- $pos := -1 -}}
+{{- range $i, $e := $g }}{{ if eq $e.bild $aktuell }}{{ $pos = $i }}{{ end }}{{ end -}}
+{{- if ge $pos 0 -}}
+<nav class="gruppen-nav">
+  {{- range (slice (sub $pos 1) (add $pos 1)) -}}
+    {{- $idx := . -}}
+    {{- $richtung := cond (lt $idx $pos) "zurueck" "weiter" -}}
+    {{- if and (ge $idx 0) (lt $idx (len $g)) -}}
+      {{- with index $g $idx -}}
+        {{- with .bild -}}{{- with site.GetPage (printf "/werk/%s" .) -}}
+          {{- $titel := .Title -}}
+          <a class="{{ $richtung }}" href="{{ .RelPermalink }}">{{ if eq $richtung "zurueck" }}&#8592;&nbsp;{{ end }}{{ $titel }}{{ if eq $richtung "weiter" }}&nbsp;&#8594;{{ end }}</a>
+        {{- end -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+</nav>
+{{- end -}}

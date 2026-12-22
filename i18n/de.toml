@@ -1,0 +1,100 @@
+# Vokabular Deutsch: ein Begriff pro Eintrag, links der Schlüssel, rechts der Text
+
+# ---- Menü und Fusszeile ----
+[menu_home]
+other = "Home"
+[menu_werk]
+other = "Werk"
+[menu_lebensdaten]
+other = "Lebensdaten"
+[menu_links]
+other = "Links"
+[menu_kontakt]
+other = "Kontakt"
+
+[footer_copyright]
+other = "copyright by Colette Couleau"
+
+[menu_toggle]
+other = "MENU"
+
+# ---- Bildtexte: Schlüssel ist der deutsche Begriff genau so, wie er im Bildtext steht ----
+# (Gross-/Kleinschreibung beim Schlüssel spielt keine Rolle)
+["Ausstellung"]
+other = "Ausstellung"
+["Skizze"]
+other = "Skizze"
+["Aufbau"]
+other = "Aufbau"
+["Konzert"]
+other = "Konzert"
+["Objekt"]
+other = "Objekt"
+["Installation"]
+other = "Installation"
+["Zeichnung"]
+other = "Zeichnung"
+["Frottage"]
+other = "Frottage"
+["Fotografie"]
+other = "Fotografie"
+["Fotografie auf Alu"]
+other = "Fotografie auf Alu"
+["Graphit auf Papier"]
+other = "Graphit auf Papier"
+["Graphit auf Karton"]
+other = "Graphit auf Karton"
+["Graphit auf Aquarellpapier"]
+other = "Graphit auf Aquarellpapier"
+["Graphit auf China-Papier"]
+other = "Graphit auf China-Papier"
+["Pastell auf Papier"]
+other = "Pastell auf Papier"
+["Acryl auf Papier"]
+other = "Acryl auf Papier"
+["Kohlezeichnung auf Papier"]
+other = "Kohlezeichnung auf Papier"
+["Linolschnitt auf Papier"]
+other = "Linolschnitt auf Papier"
+["China Tusche"]
+other = "China Tusche"
+["China Tusche auf Papier"]
+other = "China Tusche auf Papier"
+["Gouache"]
+other = "Gouache"
+["Gouache auf Papier"]
+other = "Gouache auf Papier"
+["Aquarell auf Papier"]
+other = "Aquarell auf Papier"
+
+["Serie 7 Stücke"]
+other = "Serie 7 Stücke"
+
+["je"]
+other = "je"
+
+["Fotografie 4 Ex."]
+other = "Fotografie 4 Ex."
+
+["Gouache auf Aquarellpapier"]
+other = "Gouache auf Aquarellpapier"
+
+["Zeichnung auf China-Papier"]
+other = "Zeichnung auf China-Papier"
+
+# ---- Startseite: Slideshow ----
+[slideshow_label]
+other = "Vue d'atelier"
+[slideshow_zurueck]
+other = "Vorheriges Bild"
+[slideshow_weiter]
+other = "Nächstes Bild"
+[slideshow_bild]
+other = "Bild"
+
+[footer_impressum]
+other = "Impressum"
+[footer_datenschutz]
+other = "Datenschutz"
+[land]
+other = "Schweiz"

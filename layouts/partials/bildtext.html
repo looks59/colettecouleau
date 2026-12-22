@@ -1,0 +1,50 @@
+{{- /* Bildtext aus den Feldern zusammensetzen.
+      Aufruf: partial "bildtext.html" (dict "it" $eintrag)
+      Felder: titel, jahr (optional), technik (Liste), masse (Liste [Höhe, Breite] in cm; Sonderfälle auch als Text, z. B. "2x 58.5 x 58.5"), je (true = «je 18 x 25 cm», auf Französisch «… chacun»), zusatz (z. B. «Serie 7 Stück», wird nach den Massen angehängt), text / text_fr (ersetzt alles, wenn vorhanden) */ -}}
+{{- $it := .it -}}
+{{- $fr := eq site.Language.Lang "fr" -}}
+{{- $out := "" -}}
+{{- if and $fr $it.text_fr -}}
+  {{- $out = $it.text_fr -}}
+{{- else if $it.text -}}
+  {{- $out = $it.text -}}
+{{- else if $it.titel -}}
+  {{- /* Titel: Begriff aus dem Vokabular, sonst unverändert (z. B. «o.t.», «Vue d'atelier») */ -}}
+  {{- $titel := $it.titel -}}
+  {{- $uebersetzt := i18n $titel -}}
+  {{- if and $uebersetzt (ne (lower $titel) "o.t.") -}}{{- $titel = strings.FirstUpper $uebersetzt -}}{{- end -}}
+  {{- if and $fr (eq (lower $titel) "o.t.") -}}{{- $titel = "s.t." -}}{{- end -}}
+  {{- $teile := slice -}}
+  {{- range $it.technik -}}
+    {{- $t := i18n . -}}{{- if not $t }}{{ $t = . }}{{ end -}}
+    {{- $teile = $teile | append $t -}}
+  {{- end -}}
+  {{- with $it.masse -}}
+    {{- /* masse: normal eine Liste [Höhe, Breite]; Sonderfälle auch als Text, z. B. "2x 58.5 x 58.5" */ -}}
+    {{- $zahlen := slice -}}
+    {{- if reflect.IsSlice . -}}
+      {{- range . -}}
+        {{- $z := printf "%v" . -}}{{- if $fr }}{{ $z = replace $z "." "," }}{{ end -}}
+        {{- $zahlen = $zahlen | append $z -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $z := printf "%v" . -}}{{- if $fr }}{{ $z = replace $z "." "," }}{{ end -}}
+      {{- $zahlen = slice $z -}}
+    {{- end -}}
+    {{- $m := delimit $zahlen " x " -}}
+    {{- /* «cm» nur anhängen, wenn es nicht schon im Text steht */ -}}
+    {{- if not (hasSuffix (lower $m) "cm") }}{{ $m = printf "%s cm" $m }}{{ end -}}
+    {{- if $it.je -}}{{- if $fr }}{{ $m = printf "%s %s" $m (i18n "je") }}{{ else }}{{ $m = printf "%s %s" (i18n "je") $m }}{{ end -}}{{- end -}}
+    {{- $teile = $teile | append $m -}}
+  {{- end -}}
+  {{- with $it.zusatz -}}{{- $z := i18n . -}}{{- if not $z }}{{ $z = . }}{{ end -}}{{- $teile = $teile | append $z -}}{{- end -}}
+  {{- /* Jahr ist optional (z. B. bei Fotografien ohne Jahr) */ -}}
+  {{- $kopf := slice $titel -}}
+  {{- with $it.jahr }}{{ $kopf = $kopf | append (printf "%v" .) }}{{ end -}}
+  {{- if $teile -}}
+    {{- $out = delimit ($kopf | append $teile) ", " -}}
+  {{- else -}}
+    {{- $out = delimit $kopf " " -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

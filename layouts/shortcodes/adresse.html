@@ -1,0 +1,3 @@
+{{- /* Adresse aus data/kontakt.yaml: im Text einfach {{< adresse >}} schreiben */ -}}
+{{- $k := hugo.Data.kontakt -}}
+<p class="adresse">{{ $k.name }}<br>{{ $k.strasse }}<br>{{ $k.ort }}<br>{{ i18n "land" }}<br>{{ partial "mail.html" (dict "k" $k "lang" site.Language.Lang) }}</p>

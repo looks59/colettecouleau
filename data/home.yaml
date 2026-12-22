@@ -1,0 +1,38 @@
+# Startseite: Slideshow und News. Reihenfolge = Reihenfolge auf der Seite.
+# Bilder liegen in static/bilder/home/. Bildtext ("text") ist optional; leer lassen = kein Bildtext.
+slideshow:
+  tempo: 3          # Sekunden pro Bild (0 = kein Autoplay)
+  bilder:
+    # Reihenfolge = Reihenfolge auf der Seite. text = sichtbarer Untertitel (de/fr), alt = Beschreibung für Screenreader.
+    - datei: slide-1.jpg
+      alt: {de: "Vue d'atelier", fr: "Vue d'atelier"}
+      text: {de: "Vue d'atelier", fr: "Vue d'atelier"}
+    - datei: slide-2.jpg
+      alt: {de: "Vue d'atelier", fr: "Vue d'atelier"}
+      text: {de: "Vue d'atelier", fr: "Vue d'atelier"}
+    - datei: slide-3.jpg
+      alt: {de: "Vue d'atelier", fr: "Vue d'atelier"}
+      text: {de: "Vue d'atelier", fr: "Vue d'atelier"}
+    - datei: slide-4.jpg
+      alt: {de: "Vue d'atelier", fr: "Vue d'atelier"}
+      text: {de: "Vue d'atelier", fr: "Vue d'atelier"}
+    - datei: slide-5.jpg
+      alt: {de: "Vue d'atelier", fr: "Vue d'atelier"}
+      text: {de: "Vue d'atelier", fr: "Vue d'atelier"}
+    - datei: slide-6.jpg
+      alt: {de: "Ausstellung: QUARTETT – FABRIKculture, Hégenheim (F) – 09.08.–06.09.2020", fr: "Exposition : QUARTETT – FABRIKculture, Hégenheim (F) – 09.08.–06.09.2020"}
+      text: {de: "Ausstellung: QUARTETT – FABRIKculture, Hégenheim (F) – 09.08.–06.09.2020", fr: "Exposition : QUARTETT – FABRIKculture, Hégenheim (F) – 09.08.–06.09.2020"}
+    - datei: slide-7.jpg
+      alt: {de: "Ausstellung: QUARTETT – FABRIKculture, Hégenheim (F) – 09.08.–06.09.2020", fr: "Exposition : QUARTETT – FABRIKculture, Hégenheim (F) – 09.08.–06.09.2020"}
+      text: {de: "Ausstellung: QUARTETT – FABRIKculture, Hégenheim (F) – 09.08.–06.09.2020", fr: "Exposition : QUARTETT – FABRIKculture, Hégenheim (F) – 09.08.–06.09.2020"}
+
+# News unter der Slideshow, neueste zuerst. "link" ist optional (intern z. B. "werk/en-parallele/" oder extern "https://...").
+news:
+  - titel: {de: "„La Vie des cimetières“", fr: "« La Vie des cimetières »"}
+    zeilen:
+      de: ["Presbytère, Loubressac (F)", "21. Oktober – 1. November 2026"]
+      fr: ["Presbytère, Loubressac (F)", "21 octobre – 1er novembre 2026"]
+  - titel: {de: "PROJECT 18, WEG IST WEG", fr: "PROJECT 18, WEG IST WEG"}
+    zeilen:
+      de: ["148 Linolschnitte von 70 Künstler*innen", "5. Juni – 16. August 2024 in space25, Basel (CH)"]
+      fr: ["148 linogravures de 70 artistes", "5 juin – 16 août 2024 à space25, Bâle (CH)"]

@@ -1,0 +1,17 @@
+# Von Hugo selbst erzeugt, wird auf GitHub neu gebaut
+public/
+resources/
+.hugo_build.lock
+
+# Persönliche Einstellungen von VS Code (Heimnetz-Adresse, lokale Pfade)
+.vscode/
+
+# Notizen, gehören nicht zur Website
+LIES-MICH*.md
+LIESMICH.txt
+Lebensdaten_Varianten.txt
+
+# Sicherung: Schlüssel und Zugangsdaten nie hochladen
+*-key.txt
+*.key
+.env

@@ -1,0 +1,7 @@
+{{- /* E-Mail-Adresse, die im HTML nicht als Ganzes steht (Schutz vor Adress-Sammlern).
+      Aufruf: partial "mail.html" (dict "k" hugo.Data.kontakt "lang" .Lang)
+      Die Adresse wird aus data/kontakt.yaml in Name und Domain zerlegt. assets/js/mail.js setzt sie beim Laden zusammen und macht den Link klickbar.
+      Ohne JavaScript bleibt der Text «info [at] colettecouleau.ch» stehen. */ -}}
+{{- $k := .k -}}
+{{- $teile := split $k.email "@" -}}
+<a class="mail" data-u="{{ index $teile 0 }}" data-d="{{ index $teile 1 }}" data-s="{{ index $k.betreff .lang }}">{{ index $teile 0 }} [at] {{ index $teile 1 }}</a>

@@ -1,0 +1,324 @@
+/* ==========================================================================
+   main.css: das Aussehen der Website (Kopf, Menü, Footer)
+   Übernommen aus dem Prototyp 5. Die wichtigsten Zahlen stehen oben als Variablen.
+   ========================================================================== */
+
+/* Roboto lokal (keine Verbindung zu Google). Pfade sind relativ zu dieser Datei: /css/main.css -> /fonts/ */
+@font-face{font-family:"Roboto";font-weight:300;font-style:normal;src:url(../fonts/roboto-latin-300-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:400;font-style:normal;src:url(../fonts/roboto-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:400;font-style:italic;src:url(../fonts/roboto-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Roboto";font-weight:500;font-style:normal;src:url(../fonts/roboto-latin-500-normal.woff2) format("woff2");font-display:swap}
+
+:root{
+  --header-width:960px;   /* Breite von Titel und Menü: auf allen Seiten gleich, damit das Menü nicht springt */
+  --content-width:960px;  /* Breite des Inhaltsbereichs */
+  --page-pad:30px;        /* Seitenrand links/rechts */
+  --bg:#f7f7f7;
+  --text:#444;
+  --title:#666;
+}
+
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Roboto",Arial,sans-serif;font-weight:400;line-height:1.5}
+
+/* ---------- Kopf ---------- */
+.site-header,main,.site-footer{
+  max-width:calc(var(--content-width) + 2*var(--page-pad));
+  margin:0 auto;padding-left:var(--page-pad);padding-right:var(--page-pad);
+}
+.site-header{
+  max-width:calc(var(--header-width) + 2*var(--page-pad));
+  position:relative;display:flex;justify-content:space-between;align-items:center;
+  padding-top:45px;padding-bottom:20px;flex-wrap:wrap;
+}
+.site-title{font-size:34px;font-weight:400;color:var(--title);text-decoration:none;line-height:1.2}
+
+/* Menü am PC: Abstand zwischen den Punkten 20 px (wie auf der Live-Seite) */
+.site-nav{display:flex;gap:20px}
+.site-nav a{font-size:14px;color:#777;text-decoration:none}
+.site-nav a[aria-current="page"]{font-weight:500;color:#444}
+.site-nav a:hover{color:#333}
+
+/* DE / FR: kleine Zeile über dem Menü, im oberen Kopfrand (der Kopf wird nicht höher) */
+.lang-switch{position:absolute;top:22px;right:var(--page-pad);font-size:12px;line-height:1.5;color:#777}
+.lang-switch a{color:#777;text-decoration:none}
+.lang-switch a:hover{color:#333}
+.lang-switch strong{font-weight:500;color:#444}
+
+/* Menü-Knopf (am PC unsichtbar) */
+.menu-toggle{display:none;margin-left:auto;background:none;border:0;padding:0;font:inherit;font-size:14px;color:#333;cursor:pointer}
+
+/* ---------- Inhalt und Footer ---------- */
+main{padding-top:50px;padding-bottom:60px}
+h1{font-size:28px;font-weight:400;margin:0 0 40px;color:var(--text)}
+.site-footer{text-align:center;font-size:13px;color:#666;padding-top:30px;padding-bottom:40px}
+
+/* ---------- Seite «Werk»: Raster 3/2/1 Spalten je nach Breite (siehe unten) ---------- */
+
+/* ---------- Hamburger-Menü: ab 800 px Fensterbreite abwärts ----------
+   Die Liste liegt über dem Inhalt und schiebt nichts nach unten. Das Symbol wird bei offenem Menü zum X. */
+@media (max-width:800px){
+  .menu-toggle{display:block;flex-basis:100%;margin:0;text-align:right;line-height:1.3}   /* MENU liegt rechts in einer eigenen Zeile unter dem Namen */
+  main{padding-top:6px}   /* gleicht die zusätzliche Zeile aus: Inhalt beginnt wie vorher */
+  .menu-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* Wort «Menü» nur für Screenreader, sichtbar ist nur das Symbol */
+  /* Hamburger: quadratisches hellgraues Feld (40 x 40 px) mit drei gezeichneten Strichen; offen = X */
+  .menu-icon{position:relative;display:block;width:40px;height:40px;margin-left:auto;padding:11px;background-color:#ebebeb;background-clip:padding-box;
+    background-image:linear-gradient(#444 0 0),linear-gradient(#444 0 0),linear-gradient(#444 0 0);
+    background-size:18px 2px;background-repeat:no-repeat;background-position:11px 14px,11px 19px,11px 24px}
+  .menu-icon::before,.menu-icon::after{content:"";position:absolute;left:11px;top:19px;width:18px;height:2px;background:#444;opacity:0}
+  .menu-toggle[aria-expanded="true"] .menu-icon{background-image:none}
+  .menu-toggle[aria-expanded="true"] .menu-icon::before{opacity:1;transform:rotate(45deg)}
+  .menu-toggle[aria-expanded="true"] .menu-icon::after{opacity:1;transform:rotate(-45deg)}
+  .site-nav{
+    display:none;position:absolute;top:calc(100% - 12px);right:var(--page-pad);z-index:50;
+    width:max-content;margin:0;padding:8px 20px;text-align:right;
+    background:var(--bg);border:1px solid #e0e0e0;box-shadow:0 3px 12px rgba(0,0,0,.12);
+  }
+  .site-nav.open{display:block}
+  .site-nav a{display:block;margin:0;padding:6px 0}
+}
+
+/* ==========================================
+   Werk-Übersicht (Doppelquadrate) – Paket 3
+   Masse aus dem bestehenden CSS: Kachel 284x142 px, Abstand 20 px
+   ========================================== */
+.werk-grid{display:grid;grid-template-columns:repeat(3,284px);gap:20px;justify-content:center;padding:20px 0}
+.doppelquadrat{display:flex;width:284px;height:142px;color:inherit;text-decoration:none}   /* auch als Link (<a>) ohne Unterstreichung, Textfarbe bleibt */
+.doppelquadrat .textfeld{width:142px;height:142px;padding:10px 5px 0 10px;display:flex;flex-direction:column;justify-content:flex-start}
+.bg-hell{background:#d6d6d6}
+.bg-dunkel{background:#bababa}
+.doppelquadrat .t12{display:block;font-size:16px;line-height:1.2}
+.doppelquadrat .t10{display:block;font-size:13.333px;line-height:1.2;margin-top:12px}
+.doppelquadrat .t8{display:block;font-size:10.667px;line-height:1.2}
+.doppelquadrat .untertitel{line-height:1}
+.doppelquadrat .notiz{margin-top:35px}
+.doppelquadrat .bildfeld,.doppelquadrat .bildfeld img{display:block;width:142px;height:142px}
+.doppelquadrat .bildfeld img{object-fit:cover}
+/* 3 Spalten bis 912 px, 2 Spalten bis 608 px, darunter 1 Spalte */
+@media (max-width:951px){ .werk-grid{grid-template-columns:repeat(2,284px)} }
+@media (max-width:647px){ .werk-grid{grid-template-columns:284px} }
+
+/* Werkseite: senkrechte Abstände unter dem Kopf (aus dem Prototyp) */
+.werkseite main{padding-top:49px}
+.werkseite h1{margin-bottom:53px}
+
+/* ==========================================
+   Seite «En angle», unterer Teil: Ausstellungen mit Bildern
+   ========================================== */
+.ausstellungen-text{margin-top:130px;font-size:16px;line-height:1.5;color:var(--text)}
+.ausstellungen-text p{margin:0 0 1em}
+.ausstellungen-text .abstand{margin-top:2.5em}
+.bildreihe{display:flex;flex-wrap:wrap;gap:15px;margin:0 0 15px}
+.bildreihe img{display:block}
+.bildreihe.panorama{display:block}
+.bildreihe.panorama a{display:block}
+.bildreihe.panorama img.panorama-bild{width:100%;max-width:1080px;height:auto}
+.bildreihe img.hoch{height:300px;width:auto}
+.bildreihe img.quer{width:300px;height:200px;object-fit:cover}
+.ausstellungen-text h6{margin:0 0 14px;font-size:13px;font-weight:400;letter-spacing:2px;text-transform:uppercase;line-height:1.5}   /* PDF-Links: wie auf der Live-Seite */
+.ausstellungen-text h6 a{color:var(--text);text-decoration:none}
+.ausstellungen-text h6 a:hover{text-decoration:underline}
+
+/* GLightbox (untere Bilder): schwarzer, halbtransparenter Hintergrund, feine Symbole */
+body .goverlay{background:rgba(0,0,0,.85) !important}   /* Deckkraft: 0 = durchsichtig, 1 = schwarz (zum Ausprobieren) */
+body .glightbox-clean .gslide-description{background:transparent !important}
+body .glightbox-clean .gdesc-inner{padding:14px 0 0;text-align:center}
+body .glightbox-clean .gslide-desc{color:#fff;font-size:14px;line-height:1.4;text-align:center}
+body .glightbox-clean .gclose,body .glightbox-clean .gnext,body .glightbox-clean .gprev{background:transparent !important;border-radius:0}   /* kein Kasten hinter Pfeil und Kreuz */
+
+/* Obere Lightbox (Unite Gallery): Legende unten und zentriert, feine Pfeile und feines Kreuz */
+.ug-lightbox .ug-textpanel{position:fixed !important;top:auto !important;bottom:0 !important;left:0 !important;width:100% !important}
+.ug-lightbox .ug-lightbox-arrow-left{background-image:url(../images/thin-arrow-left.svg) !important;background-position:0 0 !important;opacity:.85}
+.ug-lightbox .ug-lightbox-arrow-right{background-image:url(../images/thin-arrow-right.svg) !important;background-position:0 0 !important;opacity:.85}
+.ug-lightbox .ug-lightbox-arrow-left:hover,.ug-lightbox .ug-lightbox-arrow-right:hover,.ug-lightbox .ug-lightbox-button-close:hover{opacity:1}
+.ug-lightbox .ug-lightbox-button-close{background-image:url(../images/thin-close.svg) !important;background-position:0 0 !important;opacity:.85}
+
+/* ==========================================
+   Eigene Lightbox für die Galerie oben (Typ A) – Testversion
+   ========================================== */
+.lb-open{overflow:hidden}
+.lb{position:fixed;inset:0;z-index:1000;background:#656565;color:#fff}
+.lb[hidden]{display:none}
+.lb-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:48px}
+.lb-img{display:block;max-width:none;transition:width .25s ease,height .25s ease;touch-action:none;transform-origin:50% 50%}
+.lb-zoomed .lb-img{cursor:grab}
+.lb-zoomed .lb2-stage{overflow:hidden}
+.lb-img.zoom-in{cursor:zoom-in}
+.lb-img.zoom-out{cursor:zoom-out}
+.lb-caption{position:absolute;left:0;right:0;bottom:0;padding:14px 60px;text-align:center;font-size:14px;line-height:1.4;pointer-events:none}
+.lb-count{position:absolute;top:8px;left:10px;font-size:12px;opacity:.85}
+.lb-close,.lb-prev,.lb-next{position:absolute;border:0;padding:0;background:transparent center/contain no-repeat;opacity:.85;cursor:pointer;z-index:2}
+.lb-close:hover,.lb-prev:hover,.lb-next:hover{opacity:1}
+.lb-close{top:6px;right:8px;width:32px;height:32px;background-image:url(../images/thin-close.svg)}
+.lb-prev,.lb-next{top:50%;width:34px;height:60px;margin-top:-30px}
+.lb-prev{left:10px;background-image:url(../images/thin-arrow-left.svg)}
+.lb-next{right:10px;background-image:url(../images/thin-arrow-right.svg)}
+.lb-panel{position:absolute;left:0;right:0;top:0;padding:6px 120px 6px 70px;font-size:12px;background:rgba(0,0,0,.45);z-index:3}
+.lb-panel label{margin-right:12px;white-space:nowrap}
+.lb-panel #lbinfo{display:block;opacity:.85}
+
+/* ---- Lightbox Variante 2 (Test): Leiste unten, Verschieben in Stufe 2 ---- */
+.lb2-stage{position:absolute;inset:0;box-sizing:border-box;display:flex;overflow:hidden;padding:0 0 60px}
+.lb2-stage.pan{overflow:auto}
+.lb2 .lb-img{margin:auto;flex:none}
+.lb2-stage.pan .lb-img{cursor:grab}
+.lb2 .lb-caption{bottom:0}
+.lb-bar{display:none}
+.lb2.lb-narrow .lb2-stage{padding-bottom:104px}
+.lb2.lb-narrow .lb-caption{bottom:44px;padding:8px 14px}
+.lb2.lb-narrow .lb-edge,.lb2.lb-narrow .lb-count-top{display:none}
+.lb2.lb-narrow .lb-bar{display:flex;position:absolute;left:0;right:0;bottom:0;height:44px;align-items:center;justify-content:center;gap:34px;background:rgba(0,0,0,.18)}
+.lb-bar button{width:44px;height:44px;border:0;background:transparent center/28px no-repeat;opacity:1;cursor:pointer}
+.lb-bar .lb-bprev{background-image:url(../images/thin-arrow-left.svg)}
+.lb-bar .lb-bnext{background-image:url(../images/thin-arrow-right.svg)}
+.lb2:focus{outline:none}
+.lb-bcount{font-size:13px;min-width:56px;text-align:center}
+
+/* ---------- Menü: Name der Werkgruppe klein unter «Werk» ---------- */
+.nav-werk{position:relative;display:block;font-size:14px;line-height:1.5}
+.nav-werk a{font-weight:500;color:#444}
+.nav-gruppe{position:absolute;top:100%;left:0;white-space:nowrap;font-size:12px;line-height:1.4;color:#777}
+@media (max-width:800px){
+  .nav-werk{display:block}
+  .nav-gruppe{position:static;display:block;text-align:right;padding:0 0 6px}
+}
+
+/* ---------- Unten auf der Werkgruppe: vorherige / nächste ---------- */
+.gruppen-nav{display:flex;justify-content:space-between;gap:20px;margin-top:100px;padding-top:28px;border-top:1px solid #e3e3e3;font-size:14px}
+.gruppen-nav a{color:#444;font-weight:500;text-decoration:none}
+.gruppen-nav a:hover{color:#333}
+.gruppen-nav .weiter{margin-left:auto}
+
+/* Einzelne Werkgruppe: Kopf so breit wie die Galerie (960 px), damit Titel und Menü bündig mit den Bildern sind */
+.werkseite{--header-width:960px}
+
+/* ---------- Werkgruppe: Einleitungstext und Ausstellung mit Einladungsbild ---------- */
+.werk-intro{margin:0 0 30px;font-size:16px;line-height:1.5}
+.werk-intro p{margin:0 0 1em}
+.ausst-zeile{display:flex;gap:30px;align-items:stretch;margin:0 0 15px}
+.ausst-links{display:flex;flex-direction:column;justify-content:flex-end}
+.ausst-links img{display:block;width:211px;height:auto}
+.ausst-rechts{flex:1;min-width:0;display:flex;flex-direction:column}
+.ausst-fotos{margin-top:auto}
+.ausst-rechts .fotos-text{margin:20px 0 8px}
+.ausst-rechts .bildreihe{margin:0}
+.ausst-rechts .bildreihe img.vorschau{width:250px;height:auto}
+@media (max-width:600px){ .ausst-zeile{flex-direction:column} .ausst-links{width:auto !important;flex:none !important} }
+
+/* Ausstellungstitel wie auf der Live-Seite: Titel 24 px, Zeile darunter 17 px, nicht fett */
+.ausstellungen-text p{font-size:17px}
+.ausstellungen-text .utitel{font-size:24px;line-height:1.4;font-weight:400}
+.ausstellungen-text p:has(.utitel){margin-bottom:50px}
+
+/* PDF-Links als Liste (Haus Salmegg): Punkte und Abstand zwischen den Gruppen */
+.pdf-liste{margin:0 0 25px;padding-left:20px;list-style:disc}
+.pdf-liste li.neue-gruppe{margin-top:25px}
+.pdf-liste h6{margin:0 0 14px}
+.ausst-fotos.direkt{margin-top:20px}
+.ausstellungen-text.ohne-galerie{margin-top:45px}
+
+/* PDF-Links oberhalb der Galerie (z. B. Lichtung) */
+.werk-pdfs{margin:0 0 30px}
+.werk-pdfs h6{margin:0 0 14px;font-size:13px;font-weight:400;letter-spacing:2px;text-transform:uppercase;line-height:1.5}
+.werk-pdfs h6 a{color:var(--text);text-decoration:none}
+.werk-pdfs h6 a:hover{text-decoration:underline}
+
+/* Zähler in der unteren Lightbox (GLightbox): zentriert unter dem Untertitel, sonst direkt unter dem Bild; dezent */
+.glb-zaehler{text-align:center;font-size:12px;color:#fff;opacity:.85;padding:8px 0 0;pointer-events:none}
+.glightbox-container .gslide-media{position:relative}
+.glb-zaehler.ohne-text{position:absolute;top:100%;left:0;right:0}
+
+/* ---------- Seite mit mehreren Abschnitten (Ältere Arbeiten): «bereiche» ---------- */
+.bereich{margin:0 0 60px}
+.bereich-titel{margin:0 0 30px;font-size:24px;line-height:1.4;font-weight:400;color:var(--text)}
+.bereich .werk-pdfs{margin:0 0 30px}
+.bereich-inhalt{display:flex;align-items:flex-start;gap:30px}
+.bereich-galerie{min-width:0}
+.bereich:not(.mit-text) .bereich-galerie{flex:1 1 auto;width:100%}
+.bereich-text{flex:1 1 0;min-width:0;font-size:17px;line-height:1.5;color:var(--text)}
+.bereich-text p{margin:0 0 1em}
+@media (max-width:607px){
+  .bereich-inhalt{flex-direction:column;gap:20px}
+  .bereich-galerie{flex:0 0 auto!important}
+}
+
+/* ---------- Lebensdaten (Daten in data/lebensdaten.yaml) ----------
+   Variante C: Überschrift über einem grauen Feld, Jahr links, Text rechts, gleiche Jahre nicht wiederholt.
+   Andere Varianten (Feld-Farben): siehe Datei Lebensdaten_Varianten.txt */
+.ld{margin:0 0 60px}
+.ld-kopf{margin:0 0 40px;font-size:17px;line-height:1.6}
+.ld-kat{margin:0 0 55px}
+.ld-kat-titel{margin:0 0 14px;font-size:20px;font-weight:300;letter-spacing:1px;text-transform:uppercase;color:#555;line-height:1.3}
+.ld-liste{margin:0;display:grid;grid-template-columns:120px 1fr;column-gap:20px;background:#ebebeb;padding:22px 30px}
+.ld-liste dt{font-weight:500;color:#666;padding:5px 0}
+.ld-liste dd{margin:0;padding:5px 0}
+.ld-liste dt.gleich{visibility:hidden}
+.ld-liste a{color:var(--text);text-decoration:none;font-weight:500}
+.ld-liste a:hover{text-decoration:underline}
+@media (max-width:607px){
+  .ld-liste{grid-template-columns:1fr;padding:16px 18px}
+  .ld-liste dt{padding-bottom:0;font-size:14px}
+  .ld-liste dt.gleich{display:none}
+  .ld-liste dd{padding-top:0}
+}
+
+/* Lebensdaten: Kopf so breit wie der Inhalt (960 px, wie bei den Werkseiten); PDF-Link rechts neben dem Titel */
+.lebensdaten{--header-width:960px}
+.ld-titelzeile{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;column-gap:30px}
+.ld-pdf{margin:0;font-size:13px;font-weight:400;letter-spacing:2px;text-transform:uppercase;line-height:1.5}
+.ld-pdf a{color:var(--text);text-decoration:none}
+.ld-pdf a:hover{text-decoration:underline}
+/* Schmale Bildschirme (Handy): der PDF-Link rutscht unter den Titel, ganz knapp darunter */
+@media (max-width:560px){
+  .ld-titelzeile h1{margin-bottom:3px;line-height:1.15}
+  .ld-pdf{margin-bottom:30px}
+}
+
+/* Links: wie Lebensdaten (Überschrift über grauem Feld), Kopf auf Inhaltsbreite */
+.links{--header-width:960px}
+.ld-links{display:block}
+.ld-link{margin:0 0 18px}
+.ld-link:last-child{margin-bottom:0}
+.ld-link a{color:var(--text);text-decoration:none;font-weight:500}
+.ld-link a:hover{text-decoration:underline}
+.ld-link-text{font-size:15px;color:#666}
+
+/* Kontakt: graues Feld wie bei Lebensdaten, Text zentriert (wie auf der bisherigen Seite) */
+.kontakt{--header-width:960px}
+.ld-kontakt{display:block;text-align:center;padding:50px 30px;font-size:17px;line-height:1.6}
+.ld-kontakt p{margin:0 0 1.2em}
+.ld-kontakt p:last-child{margin-bottom:0}
+
+/* ---------- Startseite: Slideshow (Überblendung, 4:3, max. 800 px, Punkte UNTER dem Bild) und News ---------- */
+.slideshow{max-width:800px;margin:0 auto}
+.slideshow:focus{outline:none}
+.slideshow .slides{display:grid}   /* alle Bilder liegen übereinander in einer Zelle; die Zelle ist so hoch wie das höchste Bild samt Untertitel */
+.slideshow .slide{grid-area:1/1;margin:0;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.slideshow .slide.aktiv{opacity:1;pointer-events:auto}
+.slideshow img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#e9e9e9}
+.slideshow figcaption{padding:8px 12px 0;font-size:14px;font-style:italic;text-align:center;color:#444}   /* Untertitel unter dem Bild, zentriert, kursiv (wie auf der alten Seite) */
+.sl-punkte{display:flex;justify-content:center;gap:2px;margin-top:4px}
+.sl-punkt{width:20px;height:20px;padding:0;border:0;background:none;cursor:pointer;position:relative}   /* grosse Klickfläche, Punkt wird mit ::before gezeichnet */
+.sl-punkt::before{content:"";position:absolute;top:50%;left:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#c4c4c4}
+.sl-punkt:hover::before{background:#999}
+.sl-punkt[aria-current="true"]::before{background:#666}
+.sl-punkt:focus-visible{outline:2px solid #999;outline-offset:-4px}
+@media (prefers-reduced-motion:reduce){ .slideshow .slide{transition:none} }
+
+.news{max-width:800px;margin:30px auto 0;display:flex;flex-direction:column;gap:20px;text-align:center}   /* jeder Eintrag ein graues Feld, so breit wie die Slideshow; gap = weisser Abstand dazwischen */
+.news p{margin:0;padding:30px;background:#ebebeb;line-height:1.5}
+.news strong{font-weight:500}
+.news small{font-size:14px}
+.news a{color:inherit;text-decoration:none}
+.news a:hover{text-decoration:underline}
+
+/* ---------- Textseiten (Impressum, Datenschutz) ---------- */
+.textseite{max-width:700px;margin:0 auto 0 0;font-size:16px;line-height:1.6}
+.textseite h2{font-size:18px;font-weight:500;margin:2em 0 .5em}
+.textseite h2:first-child{margin-top:0}
+.textseite p{margin:0 0 1em}
+.textseite a{color:inherit;font-weight:500;text-decoration:none}
+.textseite a:hover{text-decoration:underline}
+.site-footer a{color:inherit;text-decoration:none}
+.site-footer a:hover{text-decoration:underline}

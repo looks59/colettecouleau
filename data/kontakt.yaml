@@ -1,0 +1,13 @@
+# Kontaktdaten: eine Stelle für die Seite «Kontakt» UND den Kopf der PDFs (Lebensdaten).
+name: "Colette Couleau"
+strasse: "Birmannsgasse 34"
+ort: "4055 Basel"
+tel: "+41 (0)77 435 63 30"
+tel_link: "+41774356330"      # für den Anruf-Link auf dem Handy (ohne Leerzeichen und Klammern)
+email: "info@colettecouleau.ch"
+web: "www.colettecouleau.ch"
+# Beschriftung vor der Telefonnummer (Französisch: Vorschlag von Claude, Colette prüft)
+beschriftung:
+  tel: {de: "Tel:", fr: "Tél. :"}
+# Betreff, der beim Klick auf die E-Mail-Adresse schon im Mailprogramm steht (so sieht Colette, dass die Nachricht von der Website kommt)
+betreff: {de: "Nachricht von der Website", fr: "Message via le site web"}

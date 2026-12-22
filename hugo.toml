@@ -1,0 +1,51 @@
+# ============================================================
+# hugo.toml: Hauptkonfiguration der Website colettecouleau.ch
+# ============================================================
+
+# Adresse der Seite. Lokal ist es localhost, beim Veröffentlichen ersetzen wir sie.
+baseURL = "http://localhost:1313/"
+title = "Colette Couleau"
+
+# Sprachen: Deutsch ist Standard (ohne /de/ in der Adresse), Französisch liegt unter /fr/
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = false
+
+# Seitentypen, die wir nicht brauchen (Tags, Kategorien, RSS)
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[languages.de]
+  label = "Deutsch"
+  locale = "de-CH"
+  weight = 1
+
+[languages.fr]
+  label = "Français"
+  locale = "fr-CH"
+  weight = 2
+
+# Hauptmenü: Die Reihenfolge bestimmt «weight».
+# Die angezeigten Namen stehen NICHT hier, sondern im Vokabular (Ordner i18n).
+[[menus.main]]
+  identifier = "home"
+  pageRef = "/"
+  weight = 10
+
+[[menus.main]]
+  identifier = "werk"
+  pageRef = "/werk"
+  weight = 20
+
+[[menus.main]]
+  identifier = "lebensdaten"
+  pageRef = "/lebensdaten"
+  weight = 30
+
+[[menus.main]]
+  identifier = "links"
+  pageRef = "/links"
+  weight = 40
+
+[[menus.main]]
+  identifier = "kontakt"
+  pageRef = "/kontakt"
+  weight = 50

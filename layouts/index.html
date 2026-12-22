@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- $lang := .Lang -}}
+{{- $h := hugo.Data.home -}}
+<div class="slideshow" data-tempo="{{ $h.slideshow.tempo }}" tabindex="0" role="region" aria-roledescription="carousel" aria-label="{{ i18n "slideshow_label" }}">
+  <div class="slides">
+  {{- range $i, $b := $h.slideshow.bilder }}
+    <figure class="slide{{ if eq $i 0 }} aktiv{{ end }}"{{ if $i }} aria-hidden="true"{{ end }}>
+      <img src="/bilder/home/{{ $b.datei }}" alt="{{ index $b.alt $lang }}" width="800" height="600"{{ if $i }} loading="lazy"{{ end }}>
+      {{- with $b.text }}{{ with index . $lang }}<figcaption>{{ . }}</figcaption>{{ end }}{{ end }}
+    </figure>
+  {{- end }}
+  </div>
+  <div class="sl-punkte" role="group"></div>
+</div>
+
+<div class="news">
+{{- range $h.news }}
+  {{- $zeilen := index .zeilen $lang }}
+  {{- $extern := and .link (hasPrefix .link "http") }}
+  {{- $href := "" }}{{ if .link }}{{ if $extern }}{{ $href = .link }}{{ else }}{{ $href = .link | relLangURL }}{{ end }}{{ end }}
+  <p>
+    {{- if $href }}<a href="{{ $href }}"{{ if $extern }} target="_blank" rel="noopener"{{ end }}>{{ end -}}
+    <strong>{{ index .titel $lang }}</strong>
+    {{- if $href }}</a>{{ end }}
+    {{- range $zeilen }}<br><small>{{ . }}</small>{{ end }}
+  </p>
+{{- end }}
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+{{ $js := resources.Get "js/slideshow.js" | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}

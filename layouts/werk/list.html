@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $res := .Resources }}
+<div class="werk-grid">
+{{- range .Params.gruppen }}
+  {{- /* Das ganze Doppelquadrat (Textfeld + Bild) wird zum Link, sobald der Ordner content/werk/<bild>/ eine index.md hat */ -}}
+  {{- $seite := site.GetPage (printf "/werk/%s" .bild) -}}
+  {{- if $seite }}<a class="doppelquadrat" href="{{ $seite.RelPermalink }}">{{ else }}<div class="doppelquadrat">{{ end }}
+    <div class="textfeld bg-{{ .hintergrund }}">
+      <span class="t12">{{ .titel }}</span>
+      {{- with .titel2 }}<span class="t12">{{ . }}</span>{{ end }}
+      <span class="t8 untertitel">{{ with .untertitel }}{{ . }}{{ else }}&nbsp;{{ end }}</span>
+      <span class="t10">{{ .jahre }}</span>
+      {{- with .notiz }}<div class="notiz"><span class="t8">{{ . }}</span></div>{{ end }}
+    </div>
+    <div class="bildfeld">
+      {{- $alt := .titel -}}
+      {{- $thumb := $res.GetMatch (printf "%s-th.*" .bild) -}}
+      {{- with $thumb }}<img src="{{ .RelPermalink }}" alt="{{ $alt }}">{{ end }}
+    </div>
+  {{ if $seite }}</a>{{ else }}</div>{{ end }}
+{{- end }}
+</div>
+{{ end }}

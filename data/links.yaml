@@ -1,0 +1,43 @@
+# Links: eine Stelle für die Seite «Links» (Deutsch und Französisch).
+# Neue Einträge: einfach in die passende Kategorie einfügen.
+#   name  = Anzeigename | url = Adresse des Links | anzeige = Adresse, wie sie sichtbar hinter dem Namen steht (weglassen, wenn nicht gewünscht)
+#   de / fr = Beschreibung darunter (Liste mit einer oder mehreren Zeilen; fr leer lassen = deutsche Zeilen)
+# Französische Texte: Vorschläge von Claude, Colette prüft.
+kategorien:
+  - titel: {de: "Künstlerin von den Galerien", fr: "Artiste des galeries"}
+    eintraege:
+      - name: "Galerie Numaga"
+        url: "http://www.numaga.ch"
+        anzeige: "www.numaga.ch"
+        de: ["Galerie in Colombier (Schweiz)", "Numaga, centre culturel de rencontres depuis 50 ans, expositions ethnographiques depuis 1963"]
+        fr: ["Galerie à Colombier (Suisse)", "Numaga, centre culturel de rencontres depuis 50 ans, expositions ethnographiques depuis 1963"]
+  - titel: {de: "Mitglied von", fr: "Membre de"}
+    eintraege:
+      - name: "visarte Region Basel"
+        url: "http://www.visarte-basel.ch"
+        anzeige: "www.visarte-basel.ch"
+        de: ["Berufsverband visueller KünstlerInnen Schweiz"]
+        fr: ["Association professionnelle des artistes visuel·le·s suisses"]
+  - titel: {de: "Mitarbeiterin von", fr: "Collaboratrice de"}
+    eintraege:
+      - name: "Atelier Editions Fanal [Basel]"
+        url: "http://www.fanal.ch"
+        anzeige: "www.fanal.ch"
+        de: ["Siebdruck, Radierung, Ausstellungsraum"]
+        fr: ["Sérigraphie, Gravure, Espace d’exposition"]
+  - titel: {de: "Befreundet mit", fr: "Amis"}
+    eintraege:
+      - {name: "Romain Crelier", url: "http://www.romaincrelier.ch/", anzeige: "romaincrelier.ch"}
+      - {name: "Andreas Frick", url: "https://andreas-frick.ch/de", anzeige: "andreas-frick.ch"}
+      - {name: "Gert Handschin", url: "https://gerthandschin.ch/", anzeige: "gerthandschin.ch"}
+      - {name: "Krassimira Drenska", url: "http://www.drenska.ch/", anzeige: "www.drenska.ch"}
+  - titel: {de: "Diverses", fr: "Divers"}
+    eintraege:
+      - name: "Zonta Regio Kunstpreis"
+        url: "http://basel.zonta.ch/projekte/stipendien-und-foerderpreise/regio-kunstpreis/"
+        de: ["2013: Colette Couleau, Basel"]
+        fr: ["2013 : Colette Couleau, Bâle"]
+      - name: "Haus Salmegg"
+        url: "http://www.haus-salmegg.de/kunst-ausstellungen.html"
+        de: ["Verein für Kunst und Geschichte, Rheinfelden (D)"]
+        fr: ["Association d’art et d’histoire, Rheinfelden (D)"]

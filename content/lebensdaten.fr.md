@@ -1,0 +1,4 @@
+---
+title: "Biographie"
+layout: "lebensdaten"
+---
